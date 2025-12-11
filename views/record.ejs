@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Records</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <h1>Student Records</h1>
+    <div>
+        <% for(let record of records) { %>
+            <div class="student-info">
+                <h2>
+                    Name: @<%= record.name %>
+                </h2>
+                <h3>
+                    Age: <%= record.age%>
+                </h3>
+                <h4>
+                    About: <%= record.about %>
+                </h4>
+                <button style="width: 5rem;"><a href="/students/<%=record.id%>">Show in
+                        detail</a></button>
+                <button><a href="/students/<%=record.id%>/update">Edit</a></button>
+
+                <form method="post" action="/students/<%=record.id%>?_method=DELETE" style="display:inline";>
+                   <button type="submit" >Delete Record</button>
+                </form>
+
+            </div>
+
+            <% } %>
+
+                <button style="margin-top: 5px;"> <a href="/students/new">Create new
+                        record</a></button>
+    </div>
+
+</body>
+
+</html>

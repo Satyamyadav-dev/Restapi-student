@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>upadate detail</title>
+</head>
+<body>
+    <h1>update your detail</h1>
+    <p>your id:<%=record.id%></p>
+    <h2>Name@<%=record.name%></h2>
+    <form method="post" action="/students/<%=record.id%>?_method=PATCH">
+        <input type="text " name="age" placeholder="<%=record.age%>"><br>
+    <textarea name="about" rows="10" cols="15" ><%=record.about%></textarea><br>
+    <button>Submit</button>
+    </form>
+
+    
+</body>
+</html>
